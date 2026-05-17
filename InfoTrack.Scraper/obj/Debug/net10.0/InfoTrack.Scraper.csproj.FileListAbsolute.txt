@@ -1,0 +1,16 @@
+/Users/humoudmajid/Desktop/InfoTrack/InfoTrack.Scraper/bin/Debug/net10.0/InfoTrack.Scraper.deps.json
+/Users/humoudmajid/Desktop/InfoTrack/InfoTrack.Scraper/bin/Debug/net10.0/InfoTrack.Scraper.dll
+/Users/humoudmajid/Desktop/InfoTrack/InfoTrack.Scraper/bin/Debug/net10.0/InfoTrack.Scraper.pdb
+/Users/humoudmajid/Desktop/InfoTrack/InfoTrack.Scraper/bin/Debug/net10.0/InfoTrack.Application.dll
+/Users/humoudmajid/Desktop/InfoTrack/InfoTrack.Scraper/bin/Debug/net10.0/InfoTrack.Application.pdb
+/Users/humoudmajid/Desktop/InfoTrack/InfoTrack.Scraper/obj/Debug/net10.0/InfoTrack.Scraper.csproj.AssemblyReference.cache
+/Users/humoudmajid/Desktop/InfoTrack/InfoTrack.Scraper/obj/Debug/net10.0/InfoTrack.Scraper.GeneratedMSBuildEditorConfig.editorconfig
+/Users/humoudmajid/Desktop/InfoTrack/InfoTrack.Scraper/obj/Debug/net10.0/InfoTrack.Scraper.AssemblyInfoInputs.cache
+/Users/humoudmajid/Desktop/InfoTrack/InfoTrack.Scraper/obj/Debug/net10.0/InfoTrack.Scraper.AssemblyInfo.cs
+/Users/humoudmajid/Desktop/InfoTrack/InfoTrack.Scraper/obj/Debug/net10.0/InfoTrack.Scraper.csproj.CoreCompileInputs.cache
+/Users/humoudmajid/Desktop/InfoTrack/InfoTrack.Scraper/obj/Debug/net10.0/InfoTrack.Scraper.sourcelink.json
+/Users/humoudmajid/Desktop/InfoTrack/InfoTrack.Scraper/obj/Debug/net10.0/InfoTrac.3A3A52F9.Up2Date
+/Users/humoudmajid/Desktop/InfoTrack/InfoTrack.Scraper/obj/Debug/net10.0/InfoTrack.Scraper.dll
+/Users/humoudmajid/Desktop/InfoTrack/InfoTrack.Scraper/obj/Debug/net10.0/refint/InfoTrack.Scraper.dll
+/Users/humoudmajid/Desktop/InfoTrack/InfoTrack.Scraper/obj/Debug/net10.0/InfoTrack.Scraper.pdb
+/Users/humoudmajid/Desktop/InfoTrack/InfoTrack.Scraper/obj/Debug/net10.0/ref/InfoTrack.Scraper.dll

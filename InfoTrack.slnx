@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="InfoTrack.API/InfoTrack.API.csproj" />
+  <Project Path="InfoTrack.Application/InfoTrack.Application.csproj" />
+  <Project Path="InfoTrack.Scraper/InfoTrack.Scraper.csproj" />
+  <Project Path="InfoTrack.Tests/InfoTrack.Tests.csproj" />
+</Solution>

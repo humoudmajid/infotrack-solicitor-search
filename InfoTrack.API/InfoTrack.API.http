@@ -1,0 +1,6 @@
+@InfoTrack.API_HostAddress = http://localhost:5051
+
+GET {{InfoTrack.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
