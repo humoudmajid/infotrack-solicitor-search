@@ -21,15 +21,15 @@ interface SearchResult {
   scrapedAt: string;
 }
 
+type SortKey = "name" | "reviewCount" | "location";
+type SortDir = "asc" | "desc";
+
 const styles = `
   @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  html, body, #root {
-    width: 100%;
-    min-height: 100vh;
-  }
+  html, body, #root { width: 100%; min-height: 100vh; }
 
   body {
     background: #0f1117;
@@ -42,8 +42,8 @@ const styles = `
     min-height: 100vh;
     background: #0f1117;
     background-image: 
-      radial-gradient(ellipse at 20% 0%, rgba(255, 200, 50, 0.1) 0%, transparent 50%),
-      radial-gradient(ellipse at 80% 100%, rgba(255, 200, 50, 0.06) 0%, transparent 50%);
+      radial-gradient(ellipse at 20% 0%, rgba(5,150,183,0.1) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 100%, rgba(5,150,183,0.06) 0%, transparent 50%);
   }
 
   .header {
@@ -61,7 +61,7 @@ const styles = `
     font-size: 2.75rem;
     letter-spacing: -0.03em;
     line-height: 1;
-    color: #ffc832;
+    color: #0596B7;
     margin-bottom: 0.35rem;
   }
 
@@ -74,9 +74,9 @@ const styles = `
   }
 
   .header-badge {
-    background: rgba(255,200,50,0.12);
-    border: 1px solid rgba(255,200,50,0.25);
-    color: #ffc832;
+    background: rgba(5,150,183,0.12);
+    border: 1px solid rgba(5,150,183,0.25);
+    color: #0596B7;
     padding: 0.4rem 1rem;
     border-radius: 2px;
     font-size: 0.75rem;
@@ -85,10 +85,7 @@ const styles = `
     font-weight: 500;
   }
 
-  .main {
-    width: 100%;
-    padding: 2.5rem 4rem;
-  }
+  .main { width: 100%; padding: 2.5rem 4rem; }
 
   .control-panel {
     background: rgba(255,255,255,0.04);
@@ -115,21 +112,34 @@ const styles = `
     align-items: center;
     gap: 0.4rem;
     padding: 0.4rem 0.85rem;
-    background: rgba(255,200,50,0.1);
-    border: 1px solid rgba(255,200,50,0.25);
+    background: rgba(5,150,183,0.1);
+    border: 1px solid rgba(5,150,183,0.25);
     border-radius: 3px;
-    color: #ffd454;
+    color: #04d4f5;
     font-size: 0.875rem;
     font-weight: 500;
     transition: all 0.2s;
   }
 
-  .tag:hover { background: rgba(255,200,50,0.18); }
+  .tag:hover { background: rgba(5,150,183,0.18); }
+
+  .tag-search {
+    background: none;
+    border: none;
+    color: rgba(5,150,183,0.7);
+    cursor: pointer;
+    font-size: 12px;
+    padding: 0;
+    transition: color 0.15s;
+    font-weight: 600;
+  }
+
+  .tag-search:hover { color: #04d4f5; }
 
   .tag-remove {
     background: none;
     border: none;
-    color: rgba(255,200,50,0.55);
+    color: rgba(5,150,183,0.55);
     cursor: pointer;
     font-size: 16px;
     line-height: 1;
@@ -137,7 +147,7 @@ const styles = `
     transition: color 0.15s;
   }
 
-  .tag-remove:hover { color: #ffc832; }
+  .tag-remove:hover { color: #0596B7; }
 
   .input-row { display: flex; gap: 0.75rem; }
 
@@ -154,7 +164,7 @@ const styles = `
     transition: border-color 0.2s;
   }
 
-  .input-field:focus { border-color: rgba(255,200,50,0.5); }
+  .input-field:focus { border-color: rgba(5,150,183,0.5); }
   .input-field::placeholder { color: rgba(255,255,255,0.25); }
 
   .btn-add {
@@ -174,10 +184,10 @@ const styles = `
 
   .btn-search {
     padding: 0.7rem 2rem;
-    background: #ffc832;
+    background: #0596B7;
     border: none;
     border-radius: 4px;
-    color: #0f1117;
+    color: white;
     cursor: pointer;
     font-family: 'DM Sans', sans-serif;
     font-size: 0.9rem;
@@ -187,9 +197,9 @@ const styles = `
   }
 
   .btn-search:hover:not(:disabled) {
-    background: #ffd454;
+    background: #04b8e0;
     transform: translateY(-1px);
-    box-shadow: 0 8px 24px rgba(255,200,50,0.3);
+    box-shadow: 0 8px 24px rgba(5,150,183,0.3);
   }
 
   .btn-search:disabled {
@@ -215,7 +225,7 @@ const styles = `
     border: 1px solid rgba(255,255,255,0.07);
     border-radius: 6px;
     overflow: hidden;
-    margin-bottom: 2.5rem;
+    margin-bottom: 1.5rem;
     animation: fadeUp 0.6s ease both;
   }
 
@@ -227,15 +237,15 @@ const styles = `
     position: relative;
   }
 
-  .summary-card:hover { background: rgba(255,200,50,0.06); }
-  .summary-card.active { background: rgba(255,200,50,0.1); }
+  .summary-card:hover { background: rgba(5,150,183,0.06); }
+  .summary-card.active { background: rgba(5,150,183,0.1); }
 
   .summary-card.active::after {
     content: '';
     position: absolute;
     bottom: 0; left: 0; right: 0;
     height: 2px;
-    background: #ffc832;
+    background: #0596B7;
   }
 
   .summary-card-location {
@@ -250,7 +260,7 @@ const styles = `
   .summary-card-count {
     font-family: 'DM Serif Display', serif;
     font-size: 2.25rem;
-    color: #ffc832;
+    color: #0596B7;
     line-height: 1;
     margin-bottom: 0.25rem;
   }
@@ -259,6 +269,51 @@ const styles = `
     font-size: 0.75rem;
     color: rgba(255,255,255,0.35);
     font-weight: 300;
+  }
+
+  .insights-panel {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 6px;
+    padding: 1.75rem;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .insights-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 1.25rem;
+    font-weight: 500;
+  }
+
+  .insights-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .insight-stat-label {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.4rem;
+  }
+
+  .insight-stat-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #0596B7;
+  }
+
+  .insight-stat-sub {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.4);
+    margin-top: 0.2rem;
   }
 
   .detail-panel {
@@ -291,6 +346,25 @@ const styles = `
     text-transform: uppercase;
   }
 
+  .btn-export {
+    padding: 0.4rem 1rem;
+    background: rgba(5,150,183,0.15);
+    border: 1px solid rgba(5,150,183,0.3);
+    border-radius: 4px;
+    color: #04d4f5;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .btn-export:hover {
+    background: rgba(5,150,183,0.25);
+    border-color: rgba(5,150,183,0.5);
+  }
+
   table { width: 100%; border-collapse: collapse; }
 
   thead th {
@@ -303,7 +377,13 @@ const styles = `
     font-weight: 500;
     border-bottom: 1px solid rgba(255,255,255,0.06);
     background: rgba(255,255,255,0.01);
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.15s;
   }
+
+  thead th:hover { color: rgba(255,255,255,0.6); }
+  thead th.sorted { color: #0596B7; }
 
   tbody tr {
     border-bottom: 1px solid rgba(255,255,255,0.04);
@@ -311,23 +391,19 @@ const styles = `
   }
 
   tbody tr:hover { background: rgba(255,255,255,0.03); }
+  tbody tr:last-child { border-bottom: none; }
   tbody td { padding: 1rem 2rem; }
 
-  .td-name {
-    font-weight: 600;
-    color: #f0ede8;
-    font-size: 0.9rem;
-  }
+  .td-name { font-weight: 600; color: #f0ede8; font-size: 0.9rem; }
 
   .td-phone a {
     color: rgba(255,255,255,0.55);
     text-decoration: none;
     font-size: 0.85rem;
-    font-weight: 400;
     transition: color 0.15s;
   }
 
-  .td-phone a:hover { color: #ffc832; }
+  .td-phone a:hover { color: #0596B7; }
 
   .td-address {
     color: rgba(255,255,255,0.4);
@@ -338,8 +414,8 @@ const styles = `
 
   .review-badge {
     display: inline-block;
-    background: rgba(255,200,50,0.12);
-    color: #ffd454;
+    background: rgba(5,150,183,0.12);
+    color: #04d4f5;
     padding: 0.2rem 0.6rem;
     border-radius: 3px;
     font-size: 0.8rem;
@@ -350,12 +426,11 @@ const styles = `
     color: rgba(255,255,255,0.3);
     text-decoration: none;
     font-size: 0.82rem;
-    letter-spacing: 0.04em;
     transition: color 0.15s;
     font-weight: 500;
   }
 
-  .visit-link:hover { color: #ffc832; }
+  .visit-link:hover { color: #0596B7; }
 
   .empty-state {
     text-align: center;
@@ -374,7 +449,6 @@ const styles = `
     color: rgba(255,255,255,0.22);
     font-size: 0.875rem;
     font-weight: 300;
-    letter-spacing: 0.04em;
   }
 
   @keyframes fadeDown {
@@ -387,15 +461,11 @@ const styles = `
     to { opacity: 1; transform: translateY(0); }
   }
 
-  .loading-text {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
+  .loading-text { display: flex; align-items: center; gap: 0.5rem; }
 
   .dot {
     width: 4px; height: 4px;
-    background: rgba(10,10,15,0.5);
+    background: rgba(255,255,255,0.7);
     border-radius: 50%;
     animation: pulse 1.2s ease infinite;
   }
@@ -415,6 +485,8 @@ export default function App() {
   const [results, setResults] = useState<SearchResult[]>([]);
   const [loading, setLoading] = useState(false);
   const [selectedLocation, setSelectedLocation] = useState<string | null>(null);
+  const [sortKey, setSortKey] = useState<SortKey>("reviewCount");
+  const [sortDir, setSortDir] = useState<SortDir>("desc");
 
   const addLocation = () => {
     const trimmed = newLocation.trim();
@@ -428,7 +500,7 @@ export default function App() {
     setLocations(locations.filter(l => l !== loc));
   };
 
-  const search = async () => {
+  const searchAll = async () => {
     setLoading(true);
     setResults([]);
     try {
@@ -445,8 +517,86 @@ export default function App() {
     }
   };
 
+  const searchSingle = async (location: string) => {
+    setLoading(true);
+    try {
+      const res = await fetch(`http://localhost:5051/api/solicitor/search?location=${encodeURIComponent(location)}`);
+      const data = await res.json();
+      setResults(prev => {
+        const filtered = prev.filter(r => r.location !== location);
+        return [...filtered, data];
+      });
+      setSelectedLocation(location);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleSort = (key: SortKey) => {
+    if (sortKey === key) {
+      setSortDir(d => d === "asc" ? "desc" : "asc");
+    } else {
+      setSortKey(key);
+      setSortDir("desc");
+    }
+  };
+
+  const sortIndicator = (key: SortKey) => {
+    if (sortKey !== key) return " ↕";
+    return sortDir === "asc" ? " ↑" : " ↓";
+  };
+
+  const getSortedSolicitors = (solicitors: Solicitor[]) => {
+    return [...solicitors].sort((a, b) => {
+      let comparison = 0;
+      if (sortKey === "name") comparison = a.name.localeCompare(b.name);
+      if (sortKey === "reviewCount") comparison = a.reviewCount - b.reviewCount;
+      if (sortKey === "location") comparison = a.location.localeCompare(b.location);
+      return sortDir === "asc" ? comparison : -comparison;
+    });
+  };
+
+  const exportToCSV = () => {
+    const rows = [["Firm", "Location", "Phone", "Address", "Reviews", "Website"]];
+    results.forEach(r => {
+      r.solicitors.forEach(s => {
+        rows.push([s.name, s.location, s.phone, s.address, s.reviewCount.toString(), s.website]);
+      });
+    });
+    const csv = rows.map(row =>
+      row.map(cell => `"${cell.replace(/"/g, '""')}"`).join(",")
+    ).join("\n");
+    const blob = new Blob([csv], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `solicitors-${new Date().toISOString().split("T")[0]}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   const selectedResult = results.find(r => r.location === selectedLocation);
   const totalSolicitors = results.reduce((sum, r) => sum + r.totalFound, 0);
+
+  const getInsights = () => {
+    if (results.length === 0) return null;
+    const allSolicitors = results.flatMap(r => r.solicitors);
+    const topByReviews = [...allSolicitors]
+      .filter(s => s.reviewCount > 0)
+      .sort((a, b) => b.reviewCount - a.reviewCount)
+      .slice(0, 5);
+    const bestLocation = [...results].sort((a, b) => b.totalFound - a.totalFound)[0];
+    const solicitorsWithReviews = allSolicitors.filter(s => s.reviewCount > 0);
+    const avgReviews = solicitorsWithReviews.length > 0
+      ? Math.round(
+          solicitorsWithReviews.reduce((sum, s) => sum + s.reviewCount, 0) / solicitorsWithReviews.length
+        )
+      : 0;
+    return { topByReviews, bestLocation, avgReviews, total: allSolicitors.length };
+  };
+  
+
+  const insights = getInsights();
 
   return (
     <>
@@ -462,10 +612,11 @@ export default function App() {
 
         <main className="main">
           <div className="control-panel">
-            <div className="control-label">Target Locations</div>
+            <div className="control-label">Target Locations — click ⚡ to search one location</div>
             <div className="tags">
               {locations.map(loc => (
                 <span key={loc} className="tag">
+                  <button className="tag-search" onClick={() => searchSingle(loc)} title={`Search ${loc} only`}>⚡</button>
                   {loc}
                   <button className="tag-remove" onClick={() => removeLocation(loc)}>×</button>
                 </span>
@@ -482,7 +633,7 @@ export default function App() {
               <button className="btn-add" onClick={addLocation}>+ Add</button>
               <button
                 className="btn-search"
-                onClick={search}
+                onClick={searchAll}
                 disabled={loading || locations.length === 0}
               >
                 {loading ? (
@@ -492,7 +643,7 @@ export default function App() {
                     <span className="dot" />
                     <span className="dot" />
                   </span>
-                ) : "Run Search"}
+                ) : "Search All"}
               </button>
             </div>
           </div>
@@ -517,26 +668,87 @@ export default function App() {
                 ))}
               </div>
 
+              {insights && (
+                <div className="insights-panel">
+                  <div className="insights-label">Key Insights</div>
+                  <div className="insights-stats">
+                    <div>
+                      <div className="insight-stat-label">Most Solicitors</div>
+                      <div className="insight-stat-value">{insights.bestLocation.location}</div>
+                      <div className="insight-stat-sub">{insights.bestLocation.totalFound} found</div>
+                    </div>
+                    <div>
+                      <div className="insight-stat-label">Avg Reviews Per Firm</div>
+                      <div className="insight-stat-value">{insights.avgReviews}</div>
+                      <div className="insight-stat-sub">across firms with reviews</div>
+                    </div>
+                    <div>
+                      <div className="insight-stat-label">Total Found</div>
+                      <div className="insight-stat-value">{totalSolicitors}</div>
+                      <div className="insight-stat-sub">across {results.length} locations</div>
+                    </div>
+                  </div>
+
+
+                  <div style={{ borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: "1.25rem" }}>
+                    <div className="insights-label" style={{ marginBottom: "0.75rem" }}>
+                      National Ranking — Top 5 Firms by Reviews
+                    </div>
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Rank</th>
+                          <th>Firm</th>
+                          <th>Location</th>
+                          <th style={{ textAlign: "center" }}>Reviews</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {insights.topByReviews.map((s, i) => (
+                          <tr key={i}>
+                            <td style={{ color: "#0596B7", fontWeight: 700 }}>#{i + 1}</td>
+                            <td className="td-name">{s.name}</td>
+                            <td style={{ color: "rgba(255,255,255,0.4)", fontSize: "0.82rem" }}>{s.location}</td>
+                            <td style={{ textAlign: "center" }}>
+                              <span className="review-badge">{s.reviewCount}</span>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+
               {selectedResult && (
                 <div className="detail-panel">
                   <div className="detail-header">
                     <div className="detail-title">{selectedResult.location}</div>
-                    <div className="detail-count">
-                      {selectedResult.totalFound} results · scraped {new Date(selectedResult.scrapedAt).toLocaleTimeString()}
+                    <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
+                      <div className="detail-count">
+                        {selectedResult.totalFound} results · {new Date(selectedResult.scrapedAt).toLocaleTimeString()}
+                      </div>
+                      <button className="btn-export" onClick={exportToCSV}>
+                        Export CSV ↓
+                      </button>
                     </div>
                   </div>
                   <table>
                     <thead>
                       <tr>
-                        <th>Firm</th>
+                        <th className={sortKey === "name" ? "sorted" : ""} onClick={() => handleSort("name")}>
+                          Firm{sortIndicator("name")}
+                        </th>
                         <th>Phone</th>
                         <th>Address</th>
-                        <th style={{ textAlign: "center" }}>Reviews</th>
+                        <th className={sortKey === "reviewCount" ? "sorted" : ""} onClick={() => handleSort("reviewCount")} style={{ textAlign: "center" }}>
+                          Reviews{sortIndicator("reviewCount")}
+                        </th>
                         <th style={{ textAlign: "center" }}>Website</th>
                       </tr>
                     </thead>
                     <tbody>
-                      {selectedResult.solicitors.map((s, i) => (
+                      {getSortedSolicitors(selectedResult.solicitors).map((s, i) => (
                         <tr key={i}>
                           <td className="td-name">{s.name}</td>
                           <td className="td-phone">
@@ -550,12 +762,7 @@ export default function App() {
                           </td>
                           <td style={{ textAlign: "center" }}>
                             {s.website && (
-                              <a
-                                href={s.website}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="visit-link"
-                              >
+                              <a href={s.website} target="_blank" rel="noopener noreferrer" className="visit-link">
                                 Visit →
                               </a>
                             )}
